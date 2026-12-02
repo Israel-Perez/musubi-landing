@@ -5,6 +5,8 @@ Sitio público estático de Musubi (`musubiapp.com.mx`). Lee `README.md` antes d
 ## Reglas
 - **Avisos legales:** su única fuente es `musubi-app/assets/legal/*.md`. Nunca copies ni edites su texto aquí.
 - **Sin JavaScript en el navegador, analíticas, cookies ni recursos de terceros.** La CSP de `src/static/_headers` los bloquea y el CI lo revisa. Fuentes y SVG van empaquetados.
+  - Única excepción: el `<script type="application/ld+json">` del inicio. Son datos estructurados para buscadores (schema.org), no código. Los genera `build.mjs` y no llevan calificaciones, precios ni nada que la app no haga.
+  - Para medir, usa Search Console y los parámetros `utm_source`/`utm_campaign` del enlace a Google Play. No uses etiquetas en la página.
 - **Worker (HU-61):** el único código de servidor es `worker/`, y solo para `/p/{id}`. Solo lee el detalle público de la API, escapa todo lo que viene de ella y usa los mismos encabezados de `_headers` (lo prueba `test/worker.test.mjs`). La foto de la API es la única imagen externa permitida.
 - **Todo lo que el sitio diga de la app** (funciones, datos, plazos) debe coincidir con el aviso de privacidad y con lo que la app hace hoy. Si algo no existe todavía, dilo ("muy pronto").
 - **Marca:**

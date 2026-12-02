@@ -25,6 +25,11 @@ Repos hermanos:
   - Cloudflare guarda cada respuesta de la API 5 minutos y la página lleva `noindex`. El navegador no recibe JavaScript: misma CSP, y la foto de la API es la única imagen externa.
   - La plantilla (`worker/shell.generated.js`) la genera `build.mjs` con el mismo encabezado y pie del sitio.
 - **App Links (HU-61):** `/.well-known/assetlinks.json` deja que Android abra `https://musubiapp.com.mx/p/{id}` directo en la app. Lleva la huella SHA-256 de la llave de subida y la de la llave con la que Google Play firma la app (Play Console → Integridad de la app → Firma de apps). Sin la de Play, el enlace abre esta página y "Abrir en Musubi" sigue funcionando.
+- **SEO y medición (sin rastreo):**
+  - Cada página lleva título, descripción, canónica y Open Graph. El inicio, además, lleva datos estructurados JSON-LD (`Organization`, `WebSite`, `MobileApplication`): son datos, no JavaScript.
+  - `/como-funciona` responde lo que la gente busca antes de descargar: cómo se compra y se vende, pagos, seguridad y preguntas frecuentes.
+  - Las búsquedas que traen visitas se ven en Google Search Console (verificación por DNS en Cloudflare, sitemap `/sitemap.xml`).
+  - Las visitas a la ficha y las descargas que llegan desde el sitio se ven en Play Console, por `utm_source=musubiapp.com.mx` y `utm_campaign` (`inicio`, `como-funciona`) en cada enlace a Google Play.
 - **Seguridad:** `src/static/_headers` define CSP sin scripts, HSTS, `nosniff`, sin iframes y sin permisos de cámara, micrófono ni ubicación.
 
 ## Comandos
@@ -43,7 +48,7 @@ python -m http.server 8765 --directory dist        # vista previa en http://127.
 | `build.mjs` | Generador: plantilla común, Markdown de los avisos, `sitemap.xml`, revisión de enlaces y la plantilla del Worker |
 | `worker/` | Worker de `/p/{id}` (HU-61): `index.js` (rutas, API y encabezados) y `product-page.js` (HTML escapado) |
 | `test/` | Pruebas del Worker con `node:test`, sin dependencias |
-| `src/pages/*.html` | Páginas propias (`index`, `eliminar-cuenta`, `404`). La primera línea es `<!-- título \| descripción -->`. El inicio es de pantalla completa y trae su propio encabezado y pie; las demás usan los de la plantilla |
+| `src/pages/*.html` | Páginas propias (`index`, `como-funciona`, `eliminar-cuenta`, `404`). La primera línea es `<!-- título \| descripción -->`. El inicio es de pantalla completa y trae su propio encabezado y pie; las demás usan los de la plantilla |
 | `src/static/` | `styles.css` (tokens de la guía de estilo de la app y estilos del inicio, en claro y oscuro), `musubi-hero.jpg` (foto del inicio), `favicon.svg`, fuentes Plus Jakarta Sans (OFL), `_headers` y `robots.txt` |
 | `.github/workflows/ci.yml` | Build, páginas esperadas y que no haya scripts ni recursos de terceros |
 

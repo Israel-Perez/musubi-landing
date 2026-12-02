@@ -20,11 +20,13 @@ jobs:
       - run: node --test
       - name: Paginas esperadas
         run: |
-          for f in index.html privacidad.html terminos.html eliminar-cuenta.html 404.html sitemap.xml _headers robots.txt .well-known/assetlinks.json; do
+          for f in index.html como-funciona.html privacidad.html terminos.html eliminar-cuenta.html 404.html sitemap.xml _headers robots.txt .well-known/assetlinks.json; do
             test -s "dist/$f" || { echo "falta dist/$f"; exit 1; }
           done
+      # Unica excepcion: los datos estructurados (JSON-LD) del inicio. Son
+      # datos para buscadores; el navegador no los ejecuta.
       - name: Sin scripts ni recursos externos
         run: |
-          if grep -RInE '<script|https?://(fonts|cdn|www\.google|googletagmanager)' dist --include='*.html'; then
+          if grep -RInP '<script(?! type="application/ld\+json">)|https?://(fonts|cdn|www\.google|googletagmanager)' dist --include='*.html'; then
             echo "El sitio no carga JavaScript ni recursos de terceros"; exit 1
           fi
