@@ -73,6 +73,49 @@ function markdown(md) {
   return out.join('\n');
 }
 
+// Datos estructurados del inicio (schema.org en JSON-LD). Son datos, no
+// JavaScript: el navegador no los ejecuta y la CSP no los bloquea. Solo dicen
+// lo que ya es cierto hoy (ver AGENTS.md); sin calificaciones ni precios.
+const play = 'https://play.google.com/store/apps/details?id=com.musubi.app';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site}/#organizacion`,
+      name: 'Musubi',
+      url: `${site}/`,
+      logo: `${site}/favicon.svg`,
+      email: contact,
+      sameAs: [
+        'https://www.instagram.com/appmusubi',
+        'https://www.facebook.com/share/1FXJCNNB4A/',
+        'https://www.youtube.com/@MusubiAppU',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#sitio`,
+      name: 'Musubi',
+      url: `${site}/`,
+      inLanguage: 'es-MX',
+      publisher: { '@id': `${site}/#organizacion` },
+    },
+    {
+      '@type': 'MobileApplication',
+      name: 'Musubi',
+      operatingSystem: 'Android',
+      applicationCategory: 'ShoppingApplication',
+      description: 'Compra, vende y pide lo que necesitas entre estudiantes de tu universidad. Solo estudiantes verificados con su correo institucional.',
+      installUrl: play,
+      inLanguage: 'es-MX',
+      publisher: { '@id': `${site}/#organizacion` },
+    },
+  ],
+};
+// "<" escapado: nada dentro del JSON puede cerrar la etiqueta.
+const jsonLdTag = `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`;
+
 const logo = (cls = 'logo') =>
   `<svg class="${cls}" viewBox="0 0 64 40" fill="none" aria-hidden="true">` +
   '<circle cx="24" cy="20" r="14" class="ring-red" stroke-width="6"/>' +
@@ -108,7 +151,11 @@ function layout({ path, title, description, body, head = '' }) {
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
-${head ? `${head}\n` : ''}<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta property="og:site_name" content="Musubi">
+${head ? `${head}\n` : `<meta property="og:image" content="${site}/musubi-hero.jpg">
+<meta property="og:image:alt" content="Estudiantes en las escaleras del campus; una le entrega una calculadora a su compañero.">
+<meta name="twitter:card" content="summary_large_image">
+`}${home ? `${jsonLdTag}\n` : ''}<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${home ? '#0E0E10' : '#17171A'}" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/PlusJakartaSans-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
@@ -134,6 +181,7 @@ ${body}
   <div class="wrap footer-row">
     <div class="footer-brand">${logo()}<span>Musubi</span></div>
     <nav aria-label="Legal">
+      <a href="/como-funciona">Cómo funciona</a>
       <a href="/privacidad">Aviso de privacidad</a>
       <a href="/terminos">Términos y condiciones</a>
       <a href="/eliminar-cuenta">Eliminar mi cuenta</a>

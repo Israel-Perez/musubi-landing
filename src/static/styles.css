@@ -85,6 +85,21 @@ p { margin: 0 0 14px; }
 .legal .source { margin-top: 40px; padding: 14px 16px; border-radius: 14px; background: var(--surface); color: var(--muted); font-size: 14px; }
 .notfound { padding-top: 72px; padding-bottom: 96px; }
 
+/* Como funciona (/como-funciona) */
+.guide { max-width: 760px; padding-top: 40px; padding-bottom: 64px; }
+.guide h1 { font-size: clamp(28px, 5vw, 38px); }
+.guide h2 { font-size: 21px; margin-top: 36px; }
+.guide h3 { margin-top: 20px; margin-bottom: 6px; }
+.guide ul { padding-left: 22px; margin: 0 0 14px; }
+.guide li { margin-bottom: 6px; }
+.guide-lead { font-size: 18px; }
+.guide-note { padding: 14px 16px; border-radius: 14px; background: var(--brand-soft); font-weight: 600; }
+.guide-steps { list-style: none; counter-reset: paso; padding: 0; margin: 0; display: grid; gap: 12px; }
+.guide-steps li { counter-increment: paso; position: relative; margin: 0; padding: 16px 18px 4px 64px; border: 1px solid var(--border); border-radius: var(--radius); }
+.guide-steps li::before { content: counter(paso); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.guide-steps h3 { margin-top: 4px; }
+.guide-cta { margin-top: 36px; max-width: 360px; }
+
 /* Producto compartido (HU-61, /p/{id}): lo arma worker/index.js */
 .share { max-width: 560px; padding-top: 32px; padding-bottom: 64px; }
 .share-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
